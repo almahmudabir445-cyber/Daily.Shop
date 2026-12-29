@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="bn">
+<head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="8qi7HIePYLlB1u4ZKLItmker8IapA9OLMtURsU2ORoo" />
 <meta name="description" content="Daily Shop: বিশ্বস্ত অনলাইন বাজার। ঘরে বসে অর্ডার করুন, ক্যাশ অন ডেলিভারি।">
@@ -84,6 +85,8 @@ th,td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:left}td img{width:4
 .box .x{position:absolute;right:14px;top:14px;font-size:22px;color:var(--mut)}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:11;background:var(--dark);color:#fff;border-radius:10px;padding:12px;text-align:center}
 </style>
+</head>
+<body>
 <div id="app"></div><div id="cart"></div><div id="modal"></div><div id="toast" role="status" hidden></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -179,3 +182,5 @@ db.collection("products").onSnapshot(q=>{S.products=q.docs.map(d=>d.data()).sort
 auth.onAuthStateChanged(u=>{if(off)off();off=null;S.orders=[];if(u)off=db.collection("orders").onSnapshot(q=>{S.orders=q.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);if(view==="panel")keepRender()},()=>toast("এই অ্যাকাউন্টে অর্ডার দেখার অনুমতি নেই।"))})}
 else if(CL)toast("Firebase লোড হয়নি। ইন্টারনেট দেখুন।");
 </script>
+</body>
+</html>
